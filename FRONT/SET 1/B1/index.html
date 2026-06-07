@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<style>
+		* {
+			padding: 0;
+			margin: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			background-color: #ddd;
+			height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+		}
+
+		.card {
+			background-color: #fff;
+			height: auto;
+			width: 20rem;
+		}
+
+		.inputs {
+			padding: 1rem;
+		}
+
+		.input-control {
+			margin: 0.5rem 0;
+			display: flex;
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+
+		.input-control input {
+			padding: 0.5rem;
+			border-radius: 5px;
+			border: 1px solid black;
+		}
+
+		.btn {
+			padding: 0.5rem;
+			background-color: lightskyblue;
+		}
+
+		.hidden {
+			display: none;
+		}
+
+		.display {
+			padding: 0.5rem;
+		}
+
+		.blue {
+			background-color: #3498db;
+		}
+
+		.green {
+			background-color: #2ecc71;
+		}
+
+		.orange {
+			background-color: #f39c12;
+		}
+
+		.red {
+			background-color: #e74c3c;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="card">
+		<div class="inputs">
+			<form action="">
+
+				<div class="input-control">
+					<label for="weight">Weight (kg)</label>
+					<input type="text" name="weight" id="weight">
+				</div>
+				<div class="input-control">
+					<label for="height">Height (cm)</label>
+					<input type="text" name="height" id="height">
+				</div>
+				<div class="input-control">
+					<button class="btn" type="submit">Calculate</button>
+				</div>
+			</form>
+		</div>
+		<div class="display input-control hidden">
+			<h2>BMI: <span id="bmi"></span></h2>
+			<h4 id="text"></h4>
+		</div>
+	</div>
+	<script>
+		let display = document.querySelector(".display")
+		let text = document.getElementById("text")
+		document.addEventListener("submit", e => {
+			e.preventDefault()
+			display.classList.remove('red')
+			display.classList.remove('green')
+			display.classList.remove('orange')
+			display.classList.remove('blue')
+			let weight = parseFloat(document.getElementById("weight").value.trim())
+			let height = parseFloat(document.getElementById("height").value.trim())
+
+			if (weight == "") {
+				alert('Enter weight plase');
+				return
+			} else if (height == "") {
+				alert('Enter height plase');
+				return
+			} else if (isNaN(weight) || weight < 0) {
+				alert('Invalid weight');
+				return
+			} else if (isNaN(height) || height < 0) {
+				alert('Invalid height');
+				return
+			}
+			let m = height / 100;
+			let BMI = weight / Math.pow(m, 2)
+			console.log(BMI);
+
+			display.classList.remove("hidden")
+
+			document.getElementById("bmi").textContent = BMI.toFixed(2)
+
+			if (BMI >= 30) {
+				display.classList.add('red')
+				text.textContent = "Obese"
+			}
+			else if (BMI >= 25) {
+				display.classList.add('orange')
+				text.textContent = "Overweight"
+			}
+			else if (BMI >= 18.5) {
+				display.classList.add('green')
+				text.textContent = "Normal"
+
+			}
+			else if (BMI > 0) {
+				display.classList.add('blue')
+				text.textContent = "Underweight"
+
+			}
+
+		})
+	</script>
+</body>
+
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<style>
+		*{padding: 0;margin: 0;box-sizing: border-box;}
+		body{
+			height: 100vh;
+			width: 100vw;
+			background-color: #eee;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.container{
+			display: grid;
+			gap: 20px;
+			grid-template-columns: repeat(2,1fr);
+			grid-template-rows: repeat(2,1fr);
+		}
+		.card{
+			width: 250px;
+			height: 350px;
+			background-size: cover;
+			background-position: center;
+			transition: all 0.5s linear;
+			filter: grayscale(1) blur(3px);
+		}
+		.card:hover{
+			filter: blur(0);
+			scale: 1.1;
+			filter: grayscale(0);
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<div class="card" style="background-image: url('../../../image/1.jpg')"></div>
+		<div class="card" style="background-image: url('../../../image/10.jpg')"></div>
+		<div class="card" style="background-image: url('../../../image/20.jpg')"></div>
+		<div class="card" style="background-image: url('../../../image/30.jpg')"></div>
+	</div>
+</body>
+</html>

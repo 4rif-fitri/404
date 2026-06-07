@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<style>
+		* {
+			padding: 0;
+			margin: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			width: 100%;
+			height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.container {
+			width: 600px;
+			height: 400px;
+			background-color: #eee;
+			overflow: hidden;
+			position: relative;
+		}
+
+		.images {
+			width: 100%;
+			height: 100%;
+			display: flex;
+			transition: 0.5s;
+		}
+
+		.image {
+			min-width: 100%;
+			height: 100%;
+			background-position: center;
+			background-size: cover;
+		}
+
+		.control {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 100%;
+			display: flex;
+			display: none;
+			z-index: 10;
+			justify-content: space-between;
+		}
+
+		.control label {
+			display: inline-block;
+			font-size: 3rem;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 3rem;
+			height: 3rem;
+			background-color: #fff;
+		}
+          body:has(#slide1:checked) .images {
+               transform: translateX(0%);
+          }
+
+          body:has(#slide2:checked) .images {
+               transform: translateX(-100%);
+          }
+
+          body:has(#slide3:checked) .images {
+               transform: translateX(-200%);
+          }
+
+          body:has(#slide1:checked) .container .control:nth-child(1) {
+               display: flex;
+          }
+
+          body:has(#slide2:checked) .container .control:nth-child(2) {
+               display: flex;
+          }
+
+          body:has(#slide3:checked) .container .control:nth-child(3) {
+               display: flex;
+          }
+	</style>
+</head>
+
+<body>
+	<input hidden type="radio" checked name="slide" id="slide1">
+	<input hidden type="radio" name="slide" id="slide2">
+	<input hidden type="radio" name="slide" id="slide3">
+
+	<div class="container">
+		<div class="control">
+			<label for="slide3"></label>
+			<label for="slide2"></label>
+		</div>
+		<div class="control">
+			<label for="slide1"></label>
+			<label for="slide3"></label>
+		</div>
+		<div class="control">
+			<label for="slide2"></label>
+			<label for="slide1"></label>
+		</div>
+		<div class="images">
+			<div class="image" style="background-image: url('../../../image/30.jpg');"></div>
+			<div class="image" style="background-image: url('../../../image/10.jpg');"></div>
+			<div class="image" style="background-image: url('../../../image/20.jpg');"></div>
+		</div>
+	</div>
+</body>
+
+</html>

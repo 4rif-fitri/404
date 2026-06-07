@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<style>
+		* {
+			padding: 0;
+			margin: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			width: 100vw;
+			height: 100vh;
+		}
+
+		.wave-wrapper {
+			position: relative;
+			width: 100%;
+			height: 150px;
+			overflow: hidden;
+			border-bottom: 1px solid black;
+		}
+
+		.wave {
+			position: absolute;
+			bottom: 0;
+			width: 100%;
+			height: 100%;
+			left: 100%;
+			animation: move 10s linear infinite alternate;
+		}
+
+		.wave-wrapper .wave:nth-child(1) {
+			background-color: rgba(52, 152, 219, 0.4);
+			animation-duration: 15s;
+		}
+
+		.wave-wrapper .wave:nth-child(2) {
+			background-color: rgba(52, 152, 219, 0.6);
+			animation-duration: 10s;
+		}
+
+		.wave-wrapper .wave:nth-child(3) {
+			background-color: rgba(52, 152, 219, 0.8);
+			animation-duration: 7s;
+		}
+
+		@keyframes move {
+			0% {
+				transform: translateX(0);
+			}
+
+			100% {
+				transform: translateX(-100%);
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<div class="wave-wrapper">
+		<div class="wave"></div>
+		<div class="wave"></div>
+		<div class="wave"></div>
+	</div>
+</body>
+
+</html>

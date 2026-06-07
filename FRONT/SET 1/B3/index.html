@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<style>
+		* {
+			padding: 0;
+			margin: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			height: 100vh;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			background-color: #ddd;
+		}
+
+		.jam {
+			width: 300px;
+			height: 300px;
+			border: 5px solid black;
+			background-color: #fff;
+			border-radius: 50%;
+			position: relative;
+		}
+
+		.dot {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 1rem;
+			height: 1rem;
+			background-color: #000;
+			border-radius: 50%;
+			transform: translate(-50%, -50%);
+			z-index: 10;
+		}
+
+		.mark {
+			left: 50%;
+			transform: translate(-50%, 0%);
+			position: absolute;
+			width: 0.5rem;
+			height: 50%;
+			background-color: transparent;
+			transform-origin: bottom;
+			transform: translate(-50%, 0) rotate(calc(30deg * var(--i)));
+		}
+
+		.mark::before {
+			content: attr(data-i);
+			position: absolute;
+			top: 15px;
+			left: -5px;
+			transform: rotate(calc(-30deg * var(--i)));
+		}
+
+		.mark::after {
+			content: "";
+			position: absolute;
+			width: 0.2rem;
+			height: 1rem;
+			background-color: black;
+		}
+
+		.mark:nth-of-type(3n -1)::after {
+			width: 0.4rem;
+		}
+
+		.hour,
+		.secound,
+		.minit {
+			position: absolute;
+			height: 50%;
+			width: 0.5rem;
+			background-color: #000;
+			top: 0;
+			left: 50%;
+			transform: translate(-50%, -100%) rotate(0deg);
+		}
+
+		.hour {
+			height: 25%;
+			width: 0.2rem;
+			transform: rotate(70deg);
+			top: 50%;
+			transform-origin: bottom;
+		}
+
+		.secound {
+			top: 50%;
+			width: 0.2rem;
+			transform: rotate(30deg);
+			transform-origin: bottom;
+			height: 40%;
+			background-color: red;
+		}
+
+		.minit {
+			top: 50%;
+			transform-origin: bottom;
+			height: 30%;
+			width: 0.3rem;
+			transform: rotate(20deg);
+		}
+	</style>
+</head>
+
+<body>
+	<div class="jam">
+		<div class="dot"></div>
+		<div class="mark" data-i="12" style="--i:0"></div>
+		<div class="mark" data-i="1" style="--i:1"></div>
+		<div class="mark" data-i="2" style="--i:2"></div>
+		<div class="mark" data-i="3" style="--i:3"></div>
+		<div class="mark" data-i="4" style="--i:4"></div>
+		<div class="mark" data-i="5" style="--i:5"></div>
+		<div class="mark" data-i="6" style="--i:6"></div>
+		<div class="mark" data-i="7" style="--i:7"></div>
+		<div class="mark" data-i="8" style="--i:8"></div>
+		<div class="mark" data-i="9" style="--i:9"></div>
+		<div class="mark" data-i="10" style="--i:10"></div>
+		<div class="mark" data-i="11" style="--i:11"></div>
+
+		<div class="hour"></div>
+		<div class="secound"></div>
+		<div class="minit"></div>
+	</div>
+	<script>
+
+		function updateClock() {
+			const now = new Date();
+
+			const ms = now.getMilliseconds();
+			const sec = now.getSeconds() + ms / 1000;
+			const min = now.getMinutes() + sec / 60;
+			const hr = (now.getHours() % 12) + min / 60;
+
+			const secDeg = sec * 6;
+			const minDeg = min * 6 + sec * 0.1;
+			const hrDeg = (hr % 12) * 30 + min * 0.5;
+
+			document.querySelector(".secound").style.transform =
+				`translate(-50%, -100%) rotate(${secDeg}deg)`;
+
+			document.querySelector(".minit").style.transform =
+				`translate(-50%, -100%) rotate(${minDeg}deg)`;
+
+			document.querySelector(".hour").style.transform =
+				`translate(-50%, -100%) rotate(${hrDeg}deg)`;
+			requestAnimationFrame(updateClock)
+		}
+
+		updateClock();
+
+
+	</script>
+
+</body>
+
+</html>

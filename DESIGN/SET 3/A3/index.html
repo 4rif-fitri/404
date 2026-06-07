@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<style>
+		* {
+			padding: 0;
+			margin: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			height: 100vh;
+			width: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background-color: #eee;
+		}
+
+		.clock {
+			width: 400px;
+			height: 400px;
+			background-color: #fff;
+			border-radius: 50%;
+			position: relative;
+			border: 4px solid black;
+		}
+
+		.dot {
+			position: absolute;
+			width: 10px;
+			height: 10px;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			border-radius: 50%;
+			background-color: #000;
+		}
+
+		.marker {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 50%;
+			height: 4px;
+			transform-origin: left center;
+		}
+
+		.marker::after {
+			content: "";
+			position: absolute;
+			right: 0;
+			width: 10px;
+			height: 4px;
+			background: black;
+		}
+
+		.marker:nth-child(1) {
+			transform: rotate(0deg);
+		}
+
+		.marker:nth-child(2) {
+			transform: rotate(30deg);
+		}
+
+		.marker:nth-child(3) {
+			transform: rotate(60deg);
+		}
+
+		.marker:nth-child(4) {
+			transform: rotate(90deg);
+		}
+
+		.marker:nth-child(5) {
+			transform: rotate(120deg);
+		}
+
+		.marker:nth-child(6) {
+			transform: rotate(150deg);
+		}
+
+		.marker:nth-child(7) {
+			transform: rotate(180deg);
+		}
+
+		.marker:nth-child(8) {
+			transform: rotate(210deg);
+		}
+
+		.marker:nth-child(9) {
+			transform: rotate(240deg);
+		}
+
+		.marker:nth-child(10) {
+			transform: rotate(270deg);
+		}
+
+		.marker:nth-child(11) {
+			transform: rotate(300deg);
+		}
+
+		.marker:nth-child(12) {
+			transform: rotate(330deg);
+		}
+
+		.marker:nth-child(1)::after,
+		.marker:nth-child(4)::after,
+		.marker:nth-child(7)::after,
+		.marker:nth-child(10)::after {
+			width: 20px;
+			height: 6px;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="clock">
+		<div class="marker"></div>
+		<div class="marker"></div>
+		<div class="marker"></div>
+		<div class="marker"></div>
+		<div class="marker"></div>
+		<div class="marker"></div>
+		<div class="marker"></div>
+		<div class="marker"></div>
+		<div class="marker"></div>
+		<div class="marker"></div>
+		<div class="marker"></div>
+		<div class="marker"></div>
+		<div class="dot"></div>
+	</div>
+</body>
+
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<style>
+		* {
+			padding: 0;
+			margin: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			width: 100vw;
+			height: 100vh;
+			display: grid;
+			place-items: center;
+			background-color: black;
+			grid-template-columns: repeat(2,1fr);
+			perspective: 1000px;
+		}
+
+		.cube {
+			width: 150px;
+			height: 150px;
+			position: relative;
+			transform-style: preserve-3d;
+			animation: move 10s ease infinite;
+		}
+
+		.face {
+			position: absolute;
+			width: 100%;
+			height: 100%;
+			border: 3px solid white;
+		}
+
+		.front {
+			background-color: #3498db57;
+			transform: translateZ(75px);
+		}
+
+		.back {
+			background-color: #f39d126e;
+			transform: translateZ(-75px);
+		}
+
+		.left {
+			background-color: #2ecc71;
+			transform: rotateX(90deg) translateZ(75px);
+		}
+
+		.right {
+			background-color: #e74d3c67;
+			transform: rotateX(90deg) translateZ(-75px);
+
+		}
+
+		.top {
+			background-color: #9c59b66a;
+			transform: rotateY(90deg) translateZ(75px);
+
+		}
+
+		.bottom {
+			background-color: #1abc9c5e;
+			transform: rotateY(90deg) translateZ(-75px);
+
+		}
+
+		@keyframes move {
+			0%,10%{
+				transform: rotateY(0deg) rotateX(0deg);
+
+			}
+			25%,35%{
+				transform: rotateY(90deg) rotateX(90deg);
+
+			}
+			50%,60%{
+				transform: rotateY(180deg) rotateX(180deg);
+
+			}
+			75%,85%{
+				transform: rotateY(270deg) rotateX(270deg);
+
+			}
+			100%{
+				transform: rotateY(360deg) rotateX(360deg);
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<div class="cube">
+		<div class="face front"></div>
+		<div class="face back"></div>
+		<div class="face left"></div>
+		<div class="face right"></div>
+		<div class="face top"></div>
+		<div class="face bottom"></div>
+	</div>
+		<div class="cube">
+			<div class="face front"></div>
+			<div class="face back"></div>
+			<div class="face left"></div>
+			<div class="face right"></div>
+			<div class="face top"></div>
+			<div class="face bottom"></div>
+		</div>
+</body>
+
+</html>

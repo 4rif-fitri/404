@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Progress Circle</title>
+
+<style>
+
+:root{
+    --size:200px;
+    --border:15px;
+    --progress-color:#27ae60;
+    --track-color:#ecf0f1;
+    --duration:2s;
+}
+
+@property --progress{
+    syntax:"<percentage>";
+    inherits:false;
+    initial-value:0%;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, Helvetica, sans-serif;
+    background:white;
+}
+
+.circle{
+    --progress:0%;
+
+    width:var(--size);
+    height:var(--size);
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    animation:fill var(--duration) forwards;
+
+    background:
+        radial-gradient(
+            closest-side,
+            white calc(100% - var(--border)),
+            transparent calc(100% - var(--border))
+        ),
+        conic-gradient(
+            var(--progress-color) 0 var(--progress),
+            var(--track-color) var(--progress) 100%
+        );
+}
+
+.circle h2{
+    font-size:40px;
+    color:#333;
+}
+
+@keyframes fill{
+    from{
+        --progress:0%;
+    }
+    to{
+        --progress:75%;
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="circle">
+    <h2>75%</h2>
+</div>
+
+</body>
+</html>
